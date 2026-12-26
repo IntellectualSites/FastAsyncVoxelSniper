@@ -203,6 +203,7 @@ public class VoxelSniperExecutor implements VoxelCommandElement {
                     TextComponent.of(destination)
                             .clickEvent(ClickEvent.of(ClickEvent.Action.OPEN_URL, destination))
             ));
+            commander.print(Caption.of("voxelsniper.command.voxel-sniper.debugpaste-notice"));
         } catch (IOException e) {
             commander.print(Caption.of("voxelsniper.command.voxel-sniper.debugpaste-fail", e));
         }
