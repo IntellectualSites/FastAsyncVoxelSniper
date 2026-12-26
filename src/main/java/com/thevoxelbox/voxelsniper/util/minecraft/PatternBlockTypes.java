@@ -29,7 +29,7 @@ public final class PatternBlockTypes {
      *
      * @param pattern the pattern
      * @return the block types
-     * @since TODO
+     * @since 3.3.0
      */
     public static Set<BlockType> collect(Pattern pattern) {
         Set<BlockType> blockTypes = new HashSet<>();

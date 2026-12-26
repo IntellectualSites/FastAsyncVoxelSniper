@@ -66,7 +66,7 @@ configurations.all {
 }
 
 group = "com.intellectualsites.fastasyncvoxelsniper"
-version = "3.2.6-SNAPSHOT"
+version = "3.3.0"
 
 bukkit {
     name = "FastAsyncVoxelSniper"
@@ -188,7 +188,7 @@ mavenPublishing {
 
 // Keep in sync with FAWE versions
 val supportedVersions: List<String> = listOf("1.21.1", "1.21.4", "1.21.5", "1.21.6", "1.21.7", "1.21.8", "1.21.9", "1.21.10",
-        "1.21.11", "26.1", "26.1.1", "26.1.2", "26.2", "26.3")
+        "1.21.11", "26.1", "26.1.1", "26.1.2", "26.2", "26.3", "26.4", "26.4.1")
 
 modrinth {
     token.set(System.getenv("MODRINTH_TOKEN"))

@@ -29,7 +29,7 @@ public final class UpdateCheckerParser {
      *
      * @param response the update checker response
      * @return the latest version, or {@code null} when no name was found
-     * @since TODO
+     * @since 3.3.0
      */
     public static String latestVersionFromResponse(String response) {
         String lastName = extractLatestNameFromResponse(response);
@@ -44,7 +44,7 @@ public final class UpdateCheckerParser {
      * @param second the second version
      * @return a negative number, zero or a positive number if the first version is older than, equal to or newer than the second
      * @throws NumberFormatException if a version contains anything other than numbers and dots
-     * @since TODO
+     * @since 3.3.0
      */
     public static int compareVersions(String first, String second) {
         String[] firstParts = first.split("\\.", -1);
