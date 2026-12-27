@@ -5,8 +5,8 @@ on:
       - main
 jobs:
   update_release_draft:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: release-drafter/release-drafter@v8
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    if: github.repository_owner == 'IntellectualSites'
+    permissions:
+      contents: write
+      pull-requests: read
+    uses: IntellectualSites/.github/.github/workflows/release-drafter.yml@main
