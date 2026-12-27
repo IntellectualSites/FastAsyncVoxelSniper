@@ -1,15 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended",
-    ":semanticCommitsDisabled",
-    "schedule:earlyMondays"
+    "github>IntellectualSites/.github:renovate-config"
   ],
-  "automerge": true,
-  "labels": [
-    "Renovate"
-  ],
-  "rebaseWhen": "conflicted",
   "ignoreDeps": [
     "io.papermc.paper:paper-api"
   ]

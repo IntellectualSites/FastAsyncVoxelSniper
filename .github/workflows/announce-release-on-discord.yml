@@ -1,42 +1,15 @@
 name: Announce release on discord
 on:
   release:
-    types: [published]
+    types: [ published ]
 jobs:
   send_announcement:
-    runs-on: ubuntu-latest
-    steps:
-      - name: build changelog embed
-        id: changelog
-        # Discord limits the description of an embed to 4096 characters.
-        run: |
-          embeds=$(jq -c '
-            .release
-            | .html_url as $url
-            | reduce ((.body // "") | gsub("\r"; "") | split("\n")[]) as $line (
-                {skip: false, lines: []};
-                if ($line | test("^##? ")) then .skip = ($line | test("dependency updates"; "i")) else . end
-                | if .skip or ($line | test("^</?(details|summary)>")) then . else .lines += [$line] end
-              )
-            | .lines
-            | map(sub(" @(\\[\\S+\\]\\(\\S+\\)|[\\w-]+)(?<pr> \\(#\\d+\\))$"; "\(.pr)"))
-            | join("\n") | gsub("\n{3,}"; "\n\n") | sub("^\\s+"; "") | sub("\\s+$"; "")
-            | if length > 4000 then .[:4000] | sub("\n[^\n]*$"; "") | sub("(\\s*\n##? [^\n]*)?\\s*$"; "") + "\n…" else . end
-            | if . == "" then empty else [{title: "Changelog", url: $url, description: .}] end
-          ' "$GITHUB_EVENT_PATH")
-          echo "embeds=$embeds" >> "$GITHUB_OUTPUT"
-      - name: send custom message with args
-        env:
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-          DISCORD_EMBEDS: ${{ steps.changelog.outputs.embeds }}
-          DISCORD_USERNAME: FastAsyncVoxelSniper Release
-          DISCORD_AVATAR: https://cdn-raw.modrinth.com//data/D7XBSI1y/icon.png
-        uses: Ilshidur/action-discord@0.4.0
-        with:
-          args: |
-            "<@&673137848211472384>"
-            ""
-            "<:favs:673138127434416139> **FastAsyncVoxelSniper ${{ github.event.release.tag_name }} has been released!**"
-            ""
-            "**Download:** [Modrinth](<https://modrinth.com/plugin/fastasyncvoxelsniper/version/${{ github.event.release.tag_name }}>) or [CurseForge](<https://www.curseforge.com/minecraft/bukkit-plugins/favs>)"
-            "**Full changelog:** [GitHub](<https://github.com/IntellectualSites/fastasyncvoxelsniper/releases/tag/${{ github.event.release.tag_name }}>)"
+    uses: IntellectualSites/.github/.github/workflows/announce-release-on-discord.yml@main
+    with:
+      name: FastAsyncVoxelSniper
+      emoji: "<:favs:673138127434416139>"
+      roles: "<@&673137848211472384>"
+      download: "[Modrinth](<https://modrinth.com/plugin/fastasyncvoxelsniper/version/${{ github.event.release.tag_name }}>) or [CurseForge](<https://www.curseforge.com/minecraft/bukkit-plugins/favs>)"
+      avatar: https://cdn-raw.modrinth.com//data/D7XBSI1y/icon.png
+    secrets:
+      DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
