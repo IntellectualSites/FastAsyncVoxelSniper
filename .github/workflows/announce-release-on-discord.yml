@@ -10,6 +10,6 @@ jobs:
       emoji: "<:favs:673138127434416139>"
       roles: "<@&673137848211472384>"
       download: "[Modrinth](<https://modrinth.com/plugin/fastasyncvoxelsniper/version/${{ github.event.release.tag_name }}>) or [CurseForge](<https://www.curseforge.com/minecraft/bukkit-plugins/favs>)"
-      avatar: https://cdn-raw.modrinth.com//data/D7XBSI1y/icon.png
+      avatar: https://raw.githubusercontent.com/IntellectualSites/.github/main/assets/logos/FastAsyncVoxelSniper-icon.png
     secrets:
       DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
