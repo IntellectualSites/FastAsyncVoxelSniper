@@ -17,6 +17,18 @@ jobs:
               uses: gradle/actions/setup-gradle@v6
               with:
                   cache-provider: basic
+            - name: Prepare changelog
+              env:
+                  BODY: ${{ github.event.release.body }}
+                  URL: ${{ github.event.release.html_url }}
+              run: |
+                  delimiter="$(openssl rand -hex 16)"
+                  {
+                    echo "RELEASE_CHANGELOG<<$delimiter"
+                    printf '%s\n' "$BODY" | tr -d '\r' | awk '/^## /{skip=/Dependency updates/} !skip'
+                    printf '\n[Full changelog on GitHub](%s)\n' "$URL"
+                    echo "$delimiter"
+                  } >> "$GITHUB_ENV"
             - name: Upload to Modrinth
               run: ./gradlew clean build modrinth modrinthSyncBody
               env:
@@ -43,5 +55,5 @@ jobs:
                 token: ${{ secrets.CURSEFORGE_TOKEN }}
                 display_name: FastAsyncVoxelSniper ${{ github.event.release.tag_name }}
                 release_type: release
-                changelog: "Click here to view changelog: https://github.com/IntellectualSites/fastasyncvoxelsniper/releases/tag/${{ github.event.release.tag_name }}"
+                changelog: ${{ env.RELEASE_CHANGELOG }}
                 changelog_type: markdown
