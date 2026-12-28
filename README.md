@@ -2,7 +2,6 @@
 
 [![Join us on Discord](https://img.shields.io/discord/268444645527126017.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://discord.gg/intellectualsites)
 [![bStats Servers](https://img.shields.io/bstats/servers/6405)](https://bstats.org/plugin/bukkit/FastAsyncVoxelSniper/6405)
-[![Crowdin](https://badges.crowdin.net/e/387f461acd0dfa902cb510bc3da3e0e3/localized.svg)](https://intellectualsites.crowdin.com/fastasyncvoxelsniper)
 
 FastAsyncVoxelSniper is a fork of [VoxelSniper](https://github.com/TVPT/VoxelSniper). It supports newer versions of [Paper](https://papermc.io/) and keeps all features of the original plugin, with optimizations and code cleanup.
 
@@ -42,7 +41,7 @@ Releases are available either on Modrinth or on CurseForge:
 ## Documentation
 
 * [Wiki](https://intellectualsites.github.io/fastasyncvoxelsniper-documentation/)
-* [Translations](https://intellectualsites.crowdin.com/fastasyncvoxelsniper)
+* [Translations](https://github.com/IntellectualSites/fastasyncvoxelsniper/tree/main/translations)
 * [Javadocs](https://intellectualsites.github.io/fastasyncvoxelsniper-javadocs/)
 
 ## Contributing

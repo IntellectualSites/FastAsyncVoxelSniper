@@ -14,6 +14,8 @@ plugins {
     alias(libs.plugins.runPaper)
 }
 
+apply(from = "gradle/translations.gradle.kts")
+
 java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(25))
 }
@@ -49,12 +51,16 @@ dependencies {
 
     // Testing
     testImplementation(libs.junitApi)
+    testImplementation(libs.junitParams)
+    testImplementation(libs.paper)
+    testImplementation(libs.faweBukkit)
     testRuntimeOnly(libs.junitEngine)
     testImplementation(libs.junitLauncher)
 }
 
 tasks.test {
     useJUnitPlatform()
+    inputs.dir("translations") // checked by TranslationsTest
 }
 
 tasks.compileJava.configure {

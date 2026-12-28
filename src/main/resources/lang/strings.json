@@ -500,7 +500,7 @@
     "voxelsniper.performer-brush.triangle.info": "&3Select three corners with the arrow brush, then generate the triangle with the gunpowder brush.",
     "voxelsniper.performer-brush.triangle.invalid-corners": "&cInvalid corners, please try again.",
 
-    "voxelsniper.performer-brush.underlay.info": "&6Underlay Brush Parameters:\n&b/b under all -- Sets the brush to underlay over ALL materials, not just natural surface ones (will no longer ignore trees and buildings).\n&b/b un,der some -- Sets the brush to underlay over natural surface materials.\n&b/b under d [n] -- Sets the number of blocks thick to change to n.",
+    "voxelsniper.performer-brush.underlay.info": "&6Underlay Brush Parameters:\n&b/b under all -- Sets the brush to underlay over ALL materials, not just natural surface ones (will no longer ignore trees and buildings).\n&b/b under some -- Sets the brush to underlay over natural surface materials.\n&b/b under d [n] -- Sets the number of blocks thick to change to n.",
     "voxelsniper.performer-brush.underlay.set-underlay-all": "&9Underlay over any block is {0}",
     "voxelsniper.performer-brush.underlay.set-underlay-natural": "&9Underlay only natural block types is {0}",
     "voxelsniper.performer-brush.underlay.set-depth": "&bDepth set to: &f{0}",
