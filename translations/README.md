@@ -5,6 +5,8 @@ FastAsyncVoxelSniper ships with English. To add another language, copy its folde
 
 Players see the messages in the language of their Minecraft client if it is installed, and in English otherwise.
 
+Every file contains all messages. If you customized English ones, for example the prefix, change them in the language file too.
+
 To update a language, replace its file with the latest version. Keep a copy if you customized any messages.
 
 ## Contributing
