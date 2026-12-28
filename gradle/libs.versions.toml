@@ -3,7 +3,7 @@
 annotations = "26.1.0"
 
 # Plugins
-fawe = "2.15.0"
+fawe = "2.16.3"
 
 # Third party
 serverlib = "2.3.7"
