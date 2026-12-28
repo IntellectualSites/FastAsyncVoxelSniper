@@ -40,7 +40,7 @@ Releases are available either on Modrinth or on CurseForge:
 
 ## Documentation
 
-* [Wiki](https://intellectualsites.github.io/fastasyncvoxelsniper-documentation/)
+* [Wiki](https://intellectualsites.gitbook.io/fastasyncvoxelsniper/)
 * [Translations](https://github.com/IntellectualSites/fastasyncvoxelsniper/tree/main/translations)
 * [Javadocs](https://intellectualsites.github.io/fastasyncvoxelsniper-javadocs/)
 
