@@ -1,66 +1,22 @@
 name: Upload release assets
 on:
     release:
-        types: [published, prereleased]
+        types: [ published ]
 jobs:
     upload_asset:
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout Repository
-              uses: actions/checkout@v7
-            - name: Setup Java
-              uses: actions/setup-java@v6
-              with:
-                  distribution: temurin
-                  java-version: 25
-            - name: Setup Gradle
-              uses: gradle/actions/setup-gradle@v6
-              with:
-                  cache-provider: basic
-            - name: Prepare changelog
-              env:
-                  BODY: ${{ github.event.release.body }}
-                  URL: ${{ github.event.release.html_url }}
-                  REPO_URL: ${{ github.server_url }}/${{ github.repository }}
-              run: |
-                  # Only GitHub resolves @user and #123, so turn them into links. Code, existing links and URLs stay as they are.
-                  link_refs='s{(```.*?```|(`+)(?!`).*?(?<!`)\2(?!`)|\[(?:[^\[\]]|\[[^\[\]]*\])*\]\([^)]*\)|https?://\S+)|(?<![\w/@&#])(?:@([A-Za-z\d][A-Za-z\d-]*)|#(\d+)\b)}{defined $1 ? $1 : defined $3 ? "[\@$3](https://github.com/$3)" : "[#$4]($ENV{REPO_URL}/issues/$4)"}gse'
-                  body="$(printf '%s\n' "$BODY" | tr -d '\r')"
-                  notes="$(printf '%s\n' "$body" | awk '/^## /{skip=/Dependency updates/} !skip')"
-                  # Keep the dependency list if the release contains nothing else
-                  if [ -z "$(printf '%s' "$notes" | tr -d '[:space:]')" ]; then notes="$body"; fi
-                  delimiter="$(openssl rand -hex 16)"
-                  {
-                    echo "RELEASE_CHANGELOG<<$delimiter"
-                    printf '%s\n' "$notes" | perl -0777 -pe "$link_refs"
-                    printf '\n[Full changelog on GitHub](%s)\n' "$URL"
-                    echo "$delimiter"
-                  } >> "$GITHUB_ENV"
-            - name: Upload to Modrinth
-              run: ./gradlew clean build modrinth modrinthSyncBody
-              env:
-                  MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-            - name: Upload Release Assets
-              if: always()
-              uses: AButler/upload-release-assets@v4.0.0
-              with:
-                  files: 'build/libs/fastasyncvoxelsniper-${{ github.event.release.tag_name }}.jar'
-                  repo-token: ${{ secrets.GITHUB_TOKEN }}
-                  release-tag: ${{ github.event.release.tag_name }}
-            - name: Publish to CurseForge
-              if: always()
-              uses: itsmeow/curseforge-upload@v3
-              with:
-                file_path: 'build/libs/fastasyncvoxelsniper-${{ github.event.release.tag_name }}.jar'
-                # https://minecraft.curseforge.com/api/game/versions?token=redacted
-                # We have a public version on https://github.com/IntellectualSites/CurseForge-version-identifier
-                # gameVersionTypeID: 1 (Bukkit plugins), keep in sync with supportedVersions in build.gradle.kts
-                # In order: 1.21.1, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4, 26.4.1
-                game_versions: "12735,12738,12988,13473,13574,13683,13933,13966,14417,16083,16084,16085,16500,17046,17557,17662"
-                project_id: 454430
-                game_endpoint: minecraft
-                token: ${{ secrets.CURSEFORGE_TOKEN }}
-                display_name: FastAsyncVoxelSniper ${{ github.event.release.tag_name }}
-                release_type: release
-                changelog: ${{ env.RELEASE_CHANGELOG }}
-                changelog_type: markdown
+        permissions:
+            contents: write
+        uses: IntellectualSites/.github/.github/workflows/upload-release-assets.yml@main
+        with:
+            files: 'build/libs/fastasyncvoxelsniper-${{ github.event.release.tag_name }}.jar'
+            curseforge-project-id: '454430'
+            curseforge-file: 'build/libs/fastasyncvoxelsniper-${{ github.event.release.tag_name }}.jar'
+            # https://minecraft.curseforge.com/api/game/versions?token=redacted
+            # We have a public version on https://github.com/IntellectualSites/CurseForge-version-identifier
+            # gameVersionTypeID: 1 (Bukkit plugins), keep in sync with supportedVersions in build.gradle.kts
+            # In order: 1.21.1, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4, 26.4.1
+            curseforge-game-versions: '12735,12738,12988,13473,13574,13683,13933,13966,14417,16083,16084,16085,16500,17046,17557,17662'
+            curseforge-display-name: FastAsyncVoxelSniper ${{ github.event.release.tag_name }}
+        secrets:
+            MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+            CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
